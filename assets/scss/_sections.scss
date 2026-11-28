@@ -262,8 +262,7 @@ h1, h2, h3, .statement, .f-phone, .f-mail, .cta-phone, address, .opt-body { over
   @include down($bp-lg) { justify-self: start; width: min(100%, 300px); transform: rotate(1.5deg); margin-top: 24px; } }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba($red, .8); } 100% { box-shadow: 0 0 0 10px rgba($red, 0); } }
 
-.svc-filter { position: sticky; top: 92px; z-index: 40; background: rgba($paper, .92); backdrop-filter: blur(14px); border-bottom: 1px solid $line; padding: 14px 0;
-  @include down($bp-md) { top: 84px; }
+.svc-filter { position: relative; z-index: 1; background: rgba($paper, .92); backdrop-filter: blur(14px); border-bottom: 1px solid $line; padding: 14px 0;
   &-in { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; } }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip { display: inline-flex; align-items: center; gap: .6em; padding: .75em 1.4em; border: 2px solid $black; border-radius: 999px; background: transparent; color: $black; font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; transition: background .25s, color .25s;
