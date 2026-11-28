@@ -2,6 +2,7 @@
 require_once __DIR__ . '/includes/bootstrap.php';
 http_response_code(404);
 $page = '404';
+$noindex = true;
 $title = 'Stránka sa nenašla';
 include __DIR__ . '/includes/header.php';
 ?>

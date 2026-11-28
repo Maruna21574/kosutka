@@ -3,6 +3,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 require_once __DIR__ . '/includes/sections.php';
 
 $page = 'zrusit';
+$noindex = true;
 $title = 'Správa rezervácie';
 $r = reservation_by_token((string)($_GET['t'] ?? ''));
 $msg = null;

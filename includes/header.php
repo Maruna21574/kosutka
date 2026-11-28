@@ -5,6 +5,9 @@ $desc ??= 'Moderné kaderníctvo v Martine. Dámske, pánske aj detské strihy, 
 $page ??= '';
 $extraCss ??= [];
 $fullTitle = $page === 'home' ? $title : $title . ' | Kaderníctvo Košútka';
+$noindex ??= false;
+$ogImage = abs_url('assets/img/og.jpg');
+$canon = ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'kosutka.sk') . strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
 $nav = ['home' => ['', 'Domov'], 'sluzby' => ['sluzby', 'Služby'], 'cennik' => ['cennik', 'Cenník'], 'galeria' => ['galeria', 'Galéria'], 'o-nas' => ['o-nas', 'O nás'], 'kontakt' => ['kontakt', 'Kontakt']];
 ?><!doctype html>
 <html lang="sk">
@@ -15,11 +18,23 @@ $nav = ['home' => ['', 'Domov'], 'sluzby' => ['sluzby', 'Služby'], 'cennik' => 
 <meta name="description" content="<?= e($desc) ?>">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" type="image/png" href="<?= asset('assets/img/favicon.png') ?>">
+<?php if ($noindex): ?><meta name="robots" content="noindex, nofollow">
+<?php else: ?><link rel="canonical" href="<?= e($canon) ?>">
+<?php endif; ?>
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Kaderníctvo Košútka">
 <meta property="og:title" content="<?= e($fullTitle) ?>">
 <meta property="og:description" content="<?= e($desc) ?>">
-<meta property="og:image" content="<?= e(abs_url('assets/img/priestory.jpg')) ?>">
+<meta property="og:url" content="<?= e($canon) ?>">
+<meta property="og:image" content="<?= e($ogImage) ?>">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kaderníctvo Košútka Martin – strih, ktorý sedí">
 <meta property="og:locale" content="sk_SK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= e($fullTitle) ?>">
+<meta name="twitter:description" content="<?= e($desc) ?>">
+<meta name="twitter:image" content="<?= e($ogImage) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
