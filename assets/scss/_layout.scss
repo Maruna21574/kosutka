@@ -40,10 +40,8 @@
 .mmenu { display: none; }
 @include down($bp-lg) {
   .mmenu {
-    position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; padding: 14px 24px calc(26px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
-    background: $black; color: #fff; visibility: hidden; opacity: 0; transform: translateY(-16px); transition: opacity .35s ease, transform .5s $ease, visibility .5s;
-    &::before { content: ''; position: absolute; right: -140px; top: -140px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba($gold, .5), transparent 68%); pointer-events: none; }
-    &::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: repeating-linear-gradient(90deg, $gold 0 8px, transparent 8px 14px); pointer-events: none; opacity: .9; }
+    position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; padding: 14px 24px calc(26px + env(safe-area-inset-bottom)); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+    background: radial-gradient(420px 340px at 100% 0%, rgba($gold, .38), transparent 72%), $black; color: #fff; visibility: hidden; opacity: 0; transform: translateY(-16px); transition: opacity .35s ease, transform .5s $ease, visibility .5s;
     &.is-open { visibility: visible; opacity: 1; transform: none; }
     > * { position: relative; z-index: 1; }
     .mm-top { display: flex; align-items: center; justify-content: space-between; height: 66px; flex: none; }
@@ -58,9 +56,6 @@
     &.is-open .mm-links a { opacity: 1; transform: none; transition-delay: calc(.08s + var(--i) * .055s); }
     .mm-foot { margin-top: auto; display: grid; gap: 20px; opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .6s $ease; .btn { width: 100%; } }
     &.is-open .mm-foot { opacity: 1; transform: none; transition-delay: calc(.08s + var(--i) * .055s); }
-    .mm-info { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; > :nth-child(1) { order: 1; } > :nth-child(3) { order: 2; } > :nth-child(2) { order: 3; grid-column: 1 / -1; } > :nth-child(4) { order: 4; grid-column: 1 / -1; } font-size: .95rem; color: rgba(255,255,255,.85); line-height: 1.35;
-      a { color: #fff; text-decoration: none; font-weight: 600; word-break: break-word; }
-      small { display: block; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: $gold; font-weight: 700; margin-bottom: 3px; } }
     .mm-social { display: flex; gap: 10px; padding-bottom: 18px; a { width: 48px; height: 48px; display: grid; place-items: center; border: 1.5px solid rgba(255,255,255,.3); border-radius: 50%; color: #fff; transition: .25s; &:hover, &:active { background: $gold; color: $black; border-color: $gold; } } }
   }
 }

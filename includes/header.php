@@ -63,10 +63,6 @@ $nav = ['home' => ['', 'Domov'], 'sluzby' => ['sluzby', 'Služby'], 'cennik' => 
   </div>
 </header>
 
-<?php
-  $mmHours = null;
-  foreach (opening_hours() as $mh) if ((int)$mh['weekday'] === (int)date('N')) $mmHours = $mh;
-?>
 <!-- MOBILNÉ MENU (celoobrazovkový panel) -->
 <div class="mmenu" id="mmenu" aria-hidden="true">
   <div class="mm-top">
@@ -83,12 +79,6 @@ $nav = ['home' => ['', 'Domov'], 'sluzby' => ['sluzby', 'Služby'], 'cennik' => 
   </nav>
   <div class="mm-foot" style="--i:7">
     <a href="<?= url('rezervacia') ?>" class="btn btn-yellow btn-lg">Rezervovať termín</a>
-    <div class="mm-info">
-      <a href="<?= e(tel_href()) ?>"><small>Telefón</small><?= e(setting('phone')) ?></a>
-      <a href="mailto:<?= e(setting('email')) ?>"><small>E-mail</small><?= e(setting('email')) ?></a>
-      <div><small>Dnes</small><?= $mmHours && !$mmHours['closed'] ? e($mmHours['open'] . ' – ' . $mmHours['close']) : 'Zatvorené' ?></div>
-      <div><small>Adresa</small><?= e(setting('address')) ?>, <?= e(setting('city')) ?></div>
-    </div>
     <div class="mm-social">
       <?php if (setting('instagram')): ?><a href="<?= e(setting('instagram')) ?>" target="_blank" rel="noopener" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><?php endif; ?>
       <?php if (setting('facebook')): ?><a href="<?= e(setting('facebook')) ?>" target="_blank" rel="noopener" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.7.2-1 1.2-1H17V2h-2.7C11.4 2 10 3.6 10 6v2H8v3.5h2V22h4V11.5h2.7L17 8h-3z"/></svg></a><?php endif; ?>
