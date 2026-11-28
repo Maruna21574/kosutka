@@ -67,7 +67,7 @@
       (j.days || []).forEach(d => available.add(d));
     } catch (_) { loadedMonths.delete(key); }
     if (fp) fp.redraw();
-    $('#calHint').textContent = available.size ? 'Zelene označené dni majú voľné termíny.' : 'V tomto mesiaci nie sú voľné termíny. Skúste ďalší mesiac.';
+    $('#calHint').textContent = available.size ? 'Zvýraznené dni majú voľné termíny.' : 'V tomto mesiaci nie sú voľné termíny. Skúste ďalší mesiac.';
   }
 
   function initCalendar() {

@@ -50,7 +50,7 @@
 .cal-box { .cal-hint { font-size: .82rem; color: $gray; margin-top: 12px; } input#datePicker { display: none; } }
 .slots-box h3 { font-size: 1.35rem; letter-spacing: -.03em; &::first-letter { text-transform: uppercase; } }
 .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 10px; .muted { grid-column: 1 / -1; } }
-.slot { padding: .85em 0; border: 2px solid $line; border-radius: 12px; background: #fff; font-weight: 700; font-size: .95rem; transition: .2s; &:hover { border-color: $black; } &.is-active { background: $black; color: $gold; border-color: $black; } }
+.slot { color: $ink; -webkit-text-fill-color: currentColor; padding: .85em 0; border: 2px solid $line; border-radius: 12px; background: #fff; font-weight: 700; font-size: .95rem; transition: .2s; &:hover { border-color: $black; } &.is-active { background: $black; color: $gold; border-color: $black; } }
 
 .summary { position: sticky; top: 108px; background: $black; color: #fff; border-radius: 22px; padding: 30px 28px 26px; position: sticky;
   h3 { color: $gold; font-size: 1.5rem; padding-bottom: 16px; border-bottom: 1px dashed $line-l; margin-bottom: 8px; }
@@ -76,3 +76,12 @@
   &.today:not(.selected) { border-color: $black; }
   &.selected, &.selected:hover { background: $ink; border-color: $ink; color: #fff; } }
 .flatpickr-months .flatpickr-prev-month:hover svg, .flatpickr-months .flatpickr-next-month:hover svg { fill: $gold-d; }
+
+// ===== kalendár: vždy presne na šírku kontajnera (mobil aj počítač) =====
+.flatpickr-calendar.inline { width: 100% !important; max-width: 380px; @include down($bp-md) { max-width: none; } }
+.flatpickr-calendar .flatpickr-days, .flatpickr-calendar .flatpickr-weekdays, .flatpickr-calendar .flatpickr-weekdaycontainer, .flatpickr-calendar .dayContainer { width: 100% !important; min-width: 0 !important; max-width: 100% !important; }
+.flatpickr-calendar .flatpickr-day { flex: 0 0 14.2857% !important; width: 14.2857% !important; max-width: 14.2857% !important; margin: 0; }
+.flatpickr-calendar .flatpickr-weekday { flex: 1 1 0; }
+.date-time > * { min-width: 0; }
+.cal-box { min-width: 0; max-width: 100%; }
+@include down($bp-sm) { .flatpickr-calendar .flatpickr-day { height: 38px; line-height: 36px; font-size: .92rem; } .booking-main { padding: 20px 16px; } }

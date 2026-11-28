@@ -16,7 +16,7 @@ h3 { font-size: 1.4rem; letter-spacing: -.02em; }
 p { margin: 0 0 1.1em; }
 ul { margin: 0; padding: 0; list-style: none; }
 address { font-style: normal; }
-button { font: inherit; cursor: pointer; }
+button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid $black; outline-offset: 3px; border-radius: 4px; }
 ::selection { background: $gold; color: $black; }
 
