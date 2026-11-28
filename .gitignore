@@ -1,0 +1,20 @@
+# ===== Dáta za behu (NIKDY do repozitára: rezervácie zákazníkov, hash hesla admina, zálohy) =====
+/data/*
+!/data/.htaccess
+!/data/.gitkeep
+
+# Dočasné a lokálne súbory
+*.log
+*.tmp
+.lock
+.DS_Store
+Thumbs.db
+node_modules/
+.vscode/
+.idea/
+.claude/
+
+# Skúšobné pomôcky (nesmú sa nasadzovať)
+/_*.php
+/_*.html
+/mailprev/

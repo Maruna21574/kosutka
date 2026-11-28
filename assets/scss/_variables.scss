@@ -1,0 +1,30 @@
+// Farby z loga Kaderníctva Košútka
+$gold:     #FFC81F;   // značková žltá
+$gold-d:   #8a6200;   // tmavšia žltá pre text na svetlom podklade
+$red:      #E4301F;
+$black:    #0d0d0d;
+$ink:      #151515;
+$coal:     #131313;
+$coal-2:   #1d1d1d;
+$paper:    #faf7f0;
+$paper-2:  #f0ebde;
+$white:    #fff;
+$gray:     #6b6963;
+$gray-l:   #a5a29a;
+$line:     rgba(13,13,13,.14);
+$line-l:   rgba(255,255,255,.16);
+
+$font-display: 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
+$font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+$radius: 16px;
+$radius-s: 8px;
+$shadow: 0 30px 70px -30px rgba(13,13,13,.3);
+$ease: cubic-bezier(.22,.7,.2,1);
+
+$bp-sm: 560px;
+$bp-md: 820px;
+$bp-lg: 1100px;
+
+@mixin up($bp) { @media (min-width: $bp) { @content; } }
+@mixin down($bp) { @media (max-width: $bp - 1px) { @content; } }

@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /cron/
+Disallow: /zrusit
+Sitemap: https://kosutka.sk/sitemap.xml

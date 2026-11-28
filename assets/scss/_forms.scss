@@ -1,0 +1,78 @@
+@use 'variables' as *;
+
+.form {
+  .field { margin-bottom: 22px; }
+  label:not(.check) { display: block; font-weight: 600; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 8px; color: $gray; small { text-transform: none; letter-spacing: 0; font-weight: 400; color: $gray-l; font-size: .8rem; } }
+  input:not([type=checkbox]):not([type=radio]), textarea, select {
+    width: 100%; padding: .95em 1.1em; font: inherit; font-size: 1rem; color: $ink; background: #fff; border: 1px solid rgba(0,0,0,.18); border-radius: 8px; transition: border-color .2s, box-shadow .2s;
+    &:hover { border-color: rgba(0,0,0,.4); }
+    &:focus { outline: none; border-color: $black; box-shadow: 0 0 0 4px rgba($gold, .6); }
+  }
+  textarea { resize: vertical; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; @include down($bp-sm) { grid-template-columns: 1fr; } }
+  .check { display: flex; gap: 12px; align-items: flex-start; font-size: .88rem; color: $gray; margin: 6px 0 20px; cursor: pointer; input { width: 18px; height: 18px; accent-color: $black; margin-top: 3px; flex: none; } a { color: $black; text-decoration-color: $gold; text-decoration-thickness: 2px; } }
+  .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .form-msg { min-height: 1.4em; margin-bottom: 14px; font-weight: 500; font-size: .94rem; &.err { color: $red; } &.ok { color: #285a14; background: #eef8e8; padding: 14px 18px; border-radius: 8px; border: 1px solid #b8dca3; } }
+}
+
+// ---------- REZERVÁCIA ----------
+.booking { background: $paper; padding-top: 50px; }
+.booking-wrap { max-width: 1180px; }
+.stepper { display: flex; justify-content: flex-start; gap: 0; margin: 0 0 30px; padding: 0; list-style: none;
+  li { flex: 1; display: flex; align-items: center; gap: 12px; padding: 0 0 14px; border-bottom: 3px solid rgba(0,0,0,.12); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .72rem; color: $gray-l; transition: color .3s, border-color .3s;
+    span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid currentColor; display: grid; place-items: center; font-family: $font-display; font-weight: 800; font-size: 1rem; letter-spacing: 0; background: transparent; transition: .3s; flex: none; }
+    &.is-active { color: $black; border-color: $black; span { background: $gold; border-color: $black; } }
+    &.is-done { color: $black; border-color: $gold; span { background: $black; color: $gold; border-color: $black; } } }
+  @include down($bp-sm) { li { font-size: 0; gap: 0; justify-content: center; span { font-size: 1rem; } } } }
+.booking-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 30px; align-items: start; @include down($bp-lg) { grid-template-columns: minmax(0, 1fr); } }
+.booking-main { background: #fff; border: 1px solid $line; border-radius: 22px; padding: clamp(22px, 3.6vw, 44px); min-height: 440px; box-shadow: 0 24px 50px -34px rgba(0,0,0,.25); }
+.bstep { display: none; &.is-active { display: block; animation: fadeUp .5s $ease; } h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); letter-spacing: -.04em; margin-bottom: .6em; } }
+
+.booking .tabs { margin-bottom: 22px; gap: 8px; }
+.booking .tab { color: $black; border: 2px solid $black; padding: .7em 1.4em; font-size: .74rem;
+  &:hover { background: rgba(0,0,0,.07); }
+  &.is-active { background: $black; color: $gold; border-color: $black; } }
+
+.opt-list { display: none; &.is-active { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; @include down($bp-md) { grid-template-columns: minmax(0, 1fr); } } }
+.opt { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 20px 22px; border: 2px solid $line; border-radius: 16px; cursor: pointer; transition: border-color .25s, background .25s, transform .3s $ease; position: relative; background: #fff; min-height: 128px;
+  input { position: absolute; opacity: 0; }
+  .opt-body { b { display: block; font-family: $font-display; font-weight: 700; font-size: 1.15rem; letter-spacing: -.02em; line-height: 1.15; } small { color: $gray; display: block; line-height: 1.45; margin-top: 6px; font-size: .85rem; } }
+  .opt-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; b { font-family: $font-display; font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; } small { color: $gray; font-size: .8rem; font-weight: 600; } }
+  &:hover { border-color: $black; transform: translateY(-2px); }
+  &::after { content: ''; position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid $line; transition: .25s; }
+  &:has(input:checked) { background: $black; color: #fff; border-color: $black; .opt-body small, .opt-meta small { color: rgba(255,255,255,.65); } .opt-meta b { color: $gold; }
+    &::after { background: $gold url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d0d' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 14px no-repeat; border-color: $gold; } }
+  &:has(input:focus-visible) { outline: 3px solid $gold; outline-offset: 2px; } }
+.opt .opt-body { padding-right: 26px; }
+
+.bnav { display: flex; justify-content: space-between; gap: 12px; margin-top: 30px; flex-wrap: wrap; padding-top: 26px; border-top: 1px solid $line; }
+.date-time { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 36px; align-items: start; @include down($bp-md) { grid-template-columns: minmax(0, 1fr); } }
+.cal-box { .cal-hint { font-size: .82rem; color: $gray; margin-top: 12px; } input#datePicker { display: none; } }
+.slots-box h3 { font-size: 1.35rem; letter-spacing: -.03em; &::first-letter { text-transform: uppercase; } }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 10px; .muted { grid-column: 1 / -1; } }
+.slot { padding: .85em 0; border: 2px solid $line; border-radius: 12px; background: #fff; font-weight: 700; font-size: .95rem; transition: .2s; &:hover { border-color: $black; } &.is-active { background: $black; color: $gold; border-color: $black; } }
+
+.summary { position: sticky; top: 108px; background: $black; color: #fff; border-radius: 22px; padding: 30px 28px 26px; position: sticky;
+  h3 { color: $gold; font-size: 1.5rem; padding-bottom: 16px; border-bottom: 1px dashed $line-l; margin-bottom: 8px; }
+  dl { margin: 0 0 20px; display: grid; gap: 0; dt { font-size: .64rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-top: 16px; font-weight: 700; } dd { margin: 3px 0 0; font-weight: 600; font-size: 1.05rem; } }
+  .sum-note { font-size: .82rem; color: rgba(255,255,255,.55); border-top: 1px dashed $line-l; padding-top: 16px; margin: 0 0 8px; }
+  .sum-phone { font-size: .88rem; text-decoration: none; display: block; color: rgba(255,255,255,.75); b { color: $gold; font-weight: 700; } }
+  @include down($bp-lg) { position: static; order: 0; margin-top: 4px; padding: 22px 24px; dl { grid-template-columns: 1fr 1fr; gap: 0 20px; } h3 { font-size: 1.2rem; } .sum-note { display: none; } } }
+.done { text-align: center; padding: 30px 0;
+  .done-icon { color: $black; background: $gold; width: 92px; height: 92px; margin: 0 auto 20px; border-radius: 50%; display: grid; place-items: center; svg { width: 48px; height: 48px; } svg path { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw .8s .2s forwards; } svg circle { display: none; } }
+  .lead { margin-inline: auto; }
+  .done-sum { display: inline-grid; gap: 10px; text-align: left; background: $paper; border-radius: 14px; padding: 22px 30px; margin: 22px 0 30px; border: 1px dashed rgba(0,0,0,.3); div { display: flex; gap: 22px; span { color: $gray; min-width: 70px; font-size: .85rem; } } }
+  .done-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+// flatpickr v štýle webu
+.flatpickr-calendar.inline { box-shadow: none; border: 1px solid $line; border-radius: 12px; width: 330px; max-width: 100%; background: #fff; font-family: $font-body; padding: 10px; @include down($bp-md) { width: 100%; } }
+.flatpickr-months .flatpickr-month, .flatpickr-current-month .flatpickr-monthDropdown-months, .flatpickr-current-month input.cur-year { color: $ink; font-weight: 600; font-family: $font-display; font-size: 1.05rem; }
+.flatpickr-weekday { color: $gray; font-weight: 600; font-size: .75rem; }
+.flatpickr-innerContainer, .flatpickr-rContainer, .dayContainer { width: 100%; min-width: 0; max-width: 100%; }
+.flatpickr-day { border-radius: 8px; max-width: none; height: 40px; line-height: 40px; font-weight: 500; color: $ink;
+  &.flatpickr-disabled, &.flatpickr-disabled:hover, &.prevMonthDay, &.nextMonthDay { color: rgba(0,0,0,.22); font-weight: 400; }
+  &.has-free:not(.selected) { background: #fff6dc; border-color: rgba($gold, .6); font-weight: 600; &:hover { background: #ffecb0; } }
+  &.today:not(.selected) { border-color: $black; }
+  &.selected, &.selected:hover { background: $ink; border-color: $ink; color: #fff; } }
+.flatpickr-months .flatpickr-prev-month:hover svg, .flatpickr-months .flatpickr-next-month:hover svg { fill: $gold-d; }

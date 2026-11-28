@@ -1,0 +1,65 @@
+@use 'variables' as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: $font-body; font-size: 17px; line-height: 1.65; color: $ink; background: $paper;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+  &.menu-open { overflow: hidden; }
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3, h4 { font-family: $font-display; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin: 0 0 .5em; font-variant-numeric: lining-nums; }
+h1 { font-size: clamp(2.8rem, 7vw, 6rem); }
+h2 { font-size: clamp(2.2rem, 5vw, 4.2rem); }
+h3 { font-size: 1.4rem; letter-spacing: -.02em; }
+p { margin: 0 0 1.1em; }
+ul { margin: 0; padding: 0; list-style: none; }
+address { font-style: normal; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid $black; outline-offset: 3px; border-radius: 4px; }
+::selection { background: $gold; color: $black; }
+
+.skip { position: absolute; left: -999px; top: 0; background: $gold; color: $black; padding: 10px 16px; z-index: 999; &:focus { left: 10px; top: 10px; } }
+.container { width: min(1240px, 100% - 48px); margin-inline: auto; &.narrow { width: min(860px, 100% - 48px); } }
+.center { text-align: center; }
+.muted { color: $gray; }
+
+// Zvýraznenie: žlté "zvýrazňovačom" podčiarknutie
+mark { background: linear-gradient(transparent 58%, $gold 58% 92%, transparent 92%); color: inherit; padding: 0 .06em; }
+.section-dark mark, .tickets mark { background: none; color: $gold; }
+.hero mark, .page-hero mark, .cta-big mark { background: linear-gradient(transparent 78%, $black 78% 92%, transparent 92%); color: inherit; padding: 0; }
+
+.kicker {
+  display: inline-block; font-weight: 700; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: inherit;
+  border: 1.5px solid currentColor; border-radius: 999px; padding: .5em 1.2em; margin-bottom: 1.6rem; line-height: 1;
+}
+.section-dark .kicker { color: $gold; }
+.lead { font-size: clamp(1.05rem, 1.5vw, 1.25rem); max-width: 56ch; line-height: 1.6; opacity: .82; }
+
+// Tlačidlá
+.btn {
+  --bg: #{$black}; --fg: #{$gold}; --bd: #{$black};
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  padding: 1.05em 2em; border-radius: 999px; border: 2px solid var(--bd); background: var(--bg); color: var(--fg);
+  font-weight: 700; font-size: .84rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; line-height: 1;
+  transition: transform .35s $ease, background .25s, color .25s, border-color .25s;
+  &:hover { transform: translateY(-3px) rotate(-1deg); }
+  &[disabled] { opacity: .4; pointer-events: none; }
+  &-primary, &-yellow { --bg: #{$gold}; --fg: #{$black}; --bd: #{$gold}; }
+  &-dark { --bg: #{$black}; --fg: #{$gold}; --bd: #{$black}; }
+  &-outline { --bg: transparent; --fg: #{$black}; --bd: #{$black}; &:hover { --bg: #{$black}; --fg: #{$gold}; } }
+  &-ghost { --bg: transparent; --fg: currentColor; --bd: currentColor; &:hover { --bg: rgba(128,128,128,.14); } }
+  &-ghost-dark { --bg: transparent; --fg: #{$black}; --bd: #{$black}; &:hover { --bg: #{$black}; --fg: #{$gold}; } }
+  &-danger { --bg: transparent; --fg: #b82514; --bd: #b82514; &:hover { --bg: #b82514; --fg: #fff; } }
+  &-lg { padding: 1.2em 2.5em; font-size: .9rem; }
+  &-sm { padding: .75em 1.4em; font-size: .72rem; }
+}
+.link-arrow { display: inline-flex; align-items: center; gap: .6em; font-weight: 700; font-size: .84rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; border-bottom: 2px solid $black; padding-bottom: 4px; transition: gap .3s $ease; &:hover { gap: 1.1em; } }
+
+.section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
+.section-dark { background: $coal; color: #fff; }
+.section-soft { background: $paper-2; }
+.section-head { max-width: 780px; margin-bottom: clamp(40px, 6vw, 72px); &.center { margin-inline: auto; text-align: center; .lead { margin-inline: auto; } } .lead { margin-top: 1rem; } }
+.fine { color: $gray; font-size: .88rem; text-align: center; margin: 32px 0; }
+.prose { h2 { font-size: 1.7rem; margin-top: 2em; letter-spacing: -.02em; } p, li { color: #3b3a37; } a { text-decoration-color: $gold; text-decoration-thickness: 3px; } }
