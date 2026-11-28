@@ -3,6 +3,9 @@
 !/data/.htaccess
 !/data/.gitkeep
 
+# Lokálne nastavenia servera (napr. tajný kľúč pre cron)
+/includes/config.local.php
+
 # Dočasné a lokálne súbory
 *.log
 *.tmp
